@@ -6,7 +6,11 @@ export function Footer() {
         style={{ paddingBottom: "calc(22px + env(safe-area-inset-bottom))" }}
       >
         <span>Brasa smash burger — marca fictícia, site de demonstração.</span>
-        <span>© 2026 · Desenvolvido por Vitor Bansen</span>
+        <span className="flex items-center gap-2.5 text-[13px]">
+          Demonstração desenvolvida pela
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/rvtech/logo.webp" alt="RV Tech" className="h-[15px] w-auto" />
+        </span>
       </div>
     </footer>
   );
