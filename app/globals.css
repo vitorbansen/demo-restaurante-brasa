@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/standard.css";
+
+@theme {
+  --color-brasa: #160d08;
+  --color-kraft: #d6bb8f;
+  --color-kraft-d: #c4a677;
+  --color-ink: #23160d;
+  --color-ink-2: #5a4330;
+  --color-mustard: #f0b323;
+  --color-mustard-hi: #ffc53d;
+  --color-pickle: #50662b;
+  --color-felt: #1c1b19;
+  --color-letter: #efebe3;
+  --color-cream: #fff3e4;
+
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+
+  --animate-bump: bump 0.35s ease;
+  --animate-swap: swap 0.35s ease;
+  --animate-drip: drip 1.8s infinite;
+
+  @keyframes bump {
+    40% { transform: scale(1.08); }
+  }
+  @keyframes swap {
+    from { opacity: 0.2; transform: translateY(10px) scale(0.97); }
+  }
+  @keyframes drip {
+    0% { transform: scaleY(0); transform-origin: top; }
+    60% { transform: scaleY(1); transform-origin: top; }
+    61% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+}
+
+/* Larguras da Archivo: condensada (títulos, letreiro) e expandida (logo) */
+@utility cond {
+  font-variation-settings: "wdth" 62;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+@utility narrow {
+  font-variation-settings: "wdth" 75;
+}
+@utility wide {
+  font-variation-settings: "wdth" 125;
+}
+
+@layer base {
+  html {
+    background: var(--color-brasa);
+  }
+  body {
+    @apply bg-brasa text-cream font-sans antialiased overflow-x-hidden;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-mustard);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Papel kraft com textura leve */
+  .paper {
+    @apply relative bg-kraft text-ink;
+  }
+  .paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Quadro de letras do cardápio */
+  .letterboard {
+    background-color: var(--color-felt);
+    background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 13px);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 18px 40px -18px rgba(35, 22, 13, 0.6);
+  }
+  .leader {
+    flex: 1;
+    border-bottom: 2px dotted rgba(239, 235, 227, 0.3);
+    transform: translateY(-5px);
+  }
+
+  /* Etiquetas dos ingredientes no hambúrguer aberto */
+  .tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 30;
+    pointer-events: none;
+    will-change: transform, opacity;
+    width: max-content;
+    max-width: 240px;
+  }
+  .tag b {
+    display: block;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .tag span {
+    display: block;
+    font-size: 14px;
+    color: rgb(255 243 228 / 0.62);
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+  .tag::before {
+    content: "";
+    position: absolute;
+    top: 11px;
+    width: 24px;
+    height: 1px;
+    background: rgb(255 243 228 / 0.5);
+  }
+  .tag.r {
+    padding-left: 32px;
+  }
+  .tag.r::before {
+    left: 0;
+  }
+  .tag.l {
+    padding-right: 32px;
+    text-align: right;
+  }
+  .tag.l::before {
+    right: 0;
+  }
+  @media (max-width: 760px) {
+    .tag {
+      width: auto;
+    }
+    .tag span {
+      display: none;
+    }
+    .tag b {
+      font-size: 15px;
+    }
+  }
+
+  /* Checkbox do "Monte o seu" */
+  .check {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    border: 2px solid rgb(255 243 228 / 0.55);
+    border-radius: 5px;
+  }
+  .check:checked {
+    background: var(--color-mustard);
+    border-color: var(--color-mustard);
+  }
+  .check:checked::after {
+    content: "";
+    width: 6px;
+    height: 11px;
+    border: solid var(--color-ink);
+    border-width: 0 3px 3px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
